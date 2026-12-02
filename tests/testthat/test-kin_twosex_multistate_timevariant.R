@@ -11,7 +11,7 @@
 # Numerically check!
 
 
-# run once with the R code (fast = FALSE, the default) and once with the C++ path
+# run once with the R code (fast = FALSE) and once with the C++ path (fast = TRUE, the default)
 for (fast in c(FALSE, TRUE)) {
 test_that(paste0("same output in two-sex multi_stage time variant (caswell 2020), fast = ", fast), {
   Tf <- svk_Uxs

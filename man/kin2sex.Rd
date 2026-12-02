@@ -24,7 +24,7 @@ kin2sex(
   output_age_focal = NULL,
   output_year_last = FALSE,
   summary_kin = TRUE,
-  fast = FALSE
+  fast = TRUE
 )
 }
 \arguments{
@@ -62,34 +62,32 @@ kin2sex(
 
 \item{output_age_focal}{integer. Vector of ages to select (and make faster the run).}
 
+\item{output_year_last}{logical. Include or not last year of living kin. If rates are from years 0 to n, not including is no output in n+1. Default FALSE.}
+
 \item{summary_kin}{logical. Whether or not include \code{kin_summary} table (see output details). Default \code{TRUE}.}
 
-\item{fast}{logical. If \code{FALSE} (the default) the model runs with the original R
+\item{fast}{logical. If \code{TRUE} (the default) the projections run in compiled C++ code and
+the output tables are built directly. If \code{FALSE}, the model runs with the original R
 implementation (dense matrix products in R, output tables assembled with dplyr, tidyr
-and data.table). If \code{TRUE}, the same projections run in compiled C++ code and the output
-tables are built directly, which is typically 5 to 200 times faster on large inputs
-(long time series, two-sex, cause-of-death or multistate models). The returned object is
-identical in both cases: same values, same columns, same row order, same classes. Use
-\code{fast = TRUE} for production runs and \code{fast = FALSE} to read or step through the model
-equations in R.}
-
-\item{output_year_last.}{Include or not last year of living kin. If rates are from years 0 to n, not including is no output in n+1. Deafult FALSE.}
+and data.table), which is typically 5 to 200 times slower on large inputs (long time
+series, two-sex, cause-of-death or multistate models). The returned object is identical
+in both cases: same values, same columns, same row order, same classes. Use
+\code{fast = FALSE} to read or step through the model equations in R.}
 }
 \value{
 A list with:
-\itemize{
+\describe{
 \item{kin_full}{ a data frame with year, cohort, Focal´s age, related ages and type of kin (for example \code{d} could be daughter or son depending \code{sex_kin},
 \code{oa} is older aunts or uncles also depending \code{sex_kin} value, etc.), including living and dead kin at that age.}
-\item{kin_summary}{ a data frame with Focal´s age, related ages, sex and type of kin, with indicators obtained processing \code{kin_full}, grouping by cohort or period (depending on the given arguments):}
-{\itemize{
-\item{\code{count_living}}{: count of living kin at actual age of Focal}
-\item{\code{mean_age}}{: mean age of each type of living kin.}
-\item{\code{sd_age}}{: standard deviation of age of each type of living kin.}
-\item{\code{count_death}}{: count of dead kin at specific age of Focal.}
-\item{\code{count_cum_death}}{: cumulated count of dead kin until specific age of Focal.}
-\item{\code{mean_age_lost}}{: mean age where Focal lost her relative.}
-}
-}
+\item{kin_summary}{ a data frame with Focal´s age, related ages, sex and type of kin, with indicators obtained processing \code{kin_full}, grouping by cohort or period (depending on the given arguments):
+\describe{
+\item{\code{count_living}}{count of living kin at actual age of Focal}
+\item{\code{mean_age}}{mean age of each type of living kin.}
+\item{\code{sd_age}}{standard deviation of age of each type of living kin.}
+\item{\code{count_death}}{count of dead kin at specific age of Focal.}
+\item{\code{count_cum_death}}{cumulated count of dead kin until specific age of Focal.}
+\item{\code{mean_age_lost}}{mean age where Focal lost her relative.}
+}}
 }
 }
 \description{
@@ -101,8 +99,8 @@ refers to either mothers or fathers, and column \code{sex_kin} determine the sex
 \details{
 See Caswell (2022) for details on formulas.
 
-\strong{Fast implementation.} Setting \code{fast = TRUE} switches to a C++ implementation of the
-same model: the projection recursions are replayed on the non-zero entries of the
+\strong{Fast implementation.} By default (\code{fast = TRUE}) the model runs through a C++
+implementation: the projection recursions are replayed on the non-zero entries of the
 projection matrices, accumulating in the same order as R's dense matrix product, so the
 results round identically. The R code run with \code{fast = FALSE} is unchanged and remains
 the reference description of the method; the C++ path is checked against it in the test

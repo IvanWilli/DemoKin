@@ -3,7 +3,7 @@
 \docType{data}
 \name{kin_svk1990_caswell2020}
 \alias{kin_svk1990_caswell2020}
-\title{Output for Slovakia 1990 in Caswell (2020).}
+\title{Output for Slovakia 1980 in Caswell (2020).}
 \format{
 A list with specific kin types age-stage matrix
 }
@@ -14,6 +14,7 @@ Caswell (2021)
 kin_svk1990_caswell2020
 }
 \description{
-Output for Slovakia 1990 in Caswell (2020).
+Output for Slovakia 1980 in Caswell (2020). The data are for 1980; the name of the object
+says 1990 and is kept so that existing code keeps working.
 }
 \keyword{datasets}

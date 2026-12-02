@@ -15,7 +15,7 @@ kin_time_invariant_2sex(
   pim = NULL,
   output_kin = NULL,
   list_output = FALSE,
-  fast = FALSE
+  fast = TRUE
 )
 }
 \arguments{
@@ -39,14 +39,13 @@ kin_time_invariant_2sex(
 
 \item{list_output}{logical. Results as a list with \code{output_kin} elements, with focal´s age in columns and kin ages in rows (2 * ages, last chunk of ages for death experience). Default \code{FALSE}}
 
-\item{fast}{logical. If \code{FALSE} (the default) the model runs with the original R
+\item{fast}{logical. If \code{TRUE} (the default) the projections run in compiled C++ code and
+the output tables are built directly. If \code{FALSE}, the model runs with the original R
 implementation (dense matrix products in R, output tables assembled with dplyr, tidyr
-and data.table). If \code{TRUE}, the same projections run in compiled C++ code and the output
-tables are built directly, which is typically 5 to 200 times faster on large inputs
-(long time series, two-sex, cause-of-death or multistate models). The returned object is
-identical in both cases: same values, same columns, same row order, same classes. Use
-\code{fast = TRUE} for production runs and \code{fast = FALSE} to read or step through the model
-equations in R.}
+and data.table), which is typically 5 to 200 times slower on large inputs (long time
+series, two-sex, cause-of-death or multistate models). The returned object is identical
+in both cases: same values, same columns, same row order, same classes. Use
+\code{fast = FALSE} to read or step through the model equations in R.}
 }
 \value{
 A data frame with focal´s age, related ages and type of kin

@@ -1,5 +1,5 @@
-# Fast (C++) implementation of kin_time_variant_2sex_cod(), reached with `fast = TRUE`.
-# The default `fast = FALSE` runs the original R code in R/kin_time_variant_2sex_cod.R.
+# Fast (C++) implementation of kin_time_variant_2sex_cod(), reached with `fast = TRUE`
+# (the default). `fast = FALSE` runs the original R code in R/kin_time_variant_2sex_cod.R.
 # Same inputs, same output object; the projection recursions run in
 # src/kin_project.cpp and the tables are built directly (R/fast_internal*.R).
 

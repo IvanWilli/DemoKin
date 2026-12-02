@@ -5,15 +5,20 @@
 \alias{H_mat_edu}
 \title{Singapore: List of matrices that redistribute newborns to age-class 1 and "no education" category}
 \format{
-The data is aggregated into 5-year age groups and 5-year time intervals
+A list of 15 matrices, one for each five-year period from 2020-2025 to 2090-2095. Each
+is a sparse matrix (\code{dgCMatrix}) with 21 five-year age groups as rows and 6 education
+levels as columns, with ones in the first row.
 }
 \source{
-Wittgenstein Center
+None
 }
 \usage{
 H_mat_edu
 }
 \description{
-Singapore: List of matrices that redistribute newborns to age-class 1 and "no education" category
+Assigns all newborns to the first age group. The matrices are the same in every period and
+contain no data from the Wittgenstein Centre; they are used together with the other
+Singapore data sets (\code{U_mat_fem_edu}, \code{F_mat_fem_edu}, \code{T_mat_fem_edu} and their male
+counterparts).
 }
 \keyword{datasets}

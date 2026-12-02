@@ -6,8 +6,8 @@
 #' refers to either mothers or fathers, and column `sex_kin` determine the sex of the relative.
 #' @details See Caswell (2022) for details on formulas.
 #'
-#'   **Fast implementation.** Setting `fast = TRUE` switches to a C++ implementation of the
-#'   same model: the projection recursions are replayed on the non-zero entries of the
+#'   **Fast implementation.** By default (`fast = TRUE`) the model runs through a C++
+#'   implementation: the projection recursions are replayed on the non-zero entries of the
 #'   projection matrices, accumulating in the same order as R's dense matrix product, so the
 #'   results round identically. The R code run with `fast = FALSE` is unchanged and remains
 #'   the reference description of the method; the C++ path is checked against it in the test
@@ -30,32 +30,30 @@
 #' @param output_period integer. Vector of period years for returning results. Should be within input data years range.
 #' @param output_kin character. kin types to return: "m" for mother, "d" for daughter,... See `demokin_codes`.
 #' @param output_age_focal integer. Vector of ages to select (and make faster the run).
-#' @param output_year_last. Include or not last year of living kin. If rates are from years 0 to n, not including is no output in n+1. Deafult FALSE.
+#' @param output_year_last logical. Include or not last year of living kin. If rates are from years 0 to n, not including is no output in n+1. Default FALSE.
 #' @param birth_female numeric. Female portion at birth. This multiplies `f` argument. If `f` is already for female offspring, this needs to be set as 1. This can be a vector of length equal to the number of years in the input data, or a single value that will be repeated for all years.
 #' @param summary_kin logical. Whether or not include `kin_summary` table (see output details). Default `TRUE`.
 #' @return A list with:
-#' \itemize{
+#' \describe{
 #'  \item{kin_full}{ a data frame with year, cohort, Focal´s age, related ages and type of kin (for example `d` could be daughter or son depending `sex_kin`,
 #'  `oa` is older aunts or uncles also depending `sex_kin` value, etc.), including living and dead kin at that age.}
-#'  \item{kin_summary}{ a data frame with Focal´s age, related ages, sex and type of kin, with indicators obtained processing `kin_full`, grouping by cohort or period (depending on the given arguments):}
-#'  {\itemize{
-#'  \item{`count_living`}{: count of living kin at actual age of Focal}
-#'  \item{`mean_age`}{: mean age of each type of living kin.}
-#'  \item{`sd_age`}{: standard deviation of age of each type of living kin.}
-#'  \item{`count_death`}{: count of dead kin at specific age of Focal.}
-#'  \item{`count_cum_death`}{: cumulated count of dead kin until specific age of Focal.}
-#'  \item{`mean_age_lost`}{: mean age where Focal lost her relative.}
-#'  }
-#'  }
+#'  \item{kin_summary}{ a data frame with Focal´s age, related ages, sex and type of kin, with indicators obtained processing `kin_full`, grouping by cohort or period (depending on the given arguments):
+#'  \describe{
+#'  \item{`count_living`}{count of living kin at actual age of Focal}
+#'  \item{`mean_age`}{mean age of each type of living kin.}
+#'  \item{`sd_age`}{standard deviation of age of each type of living kin.}
+#'  \item{`count_death`}{count of dead kin at specific age of Focal.}
+#'  \item{`count_cum_death`}{cumulated count of dead kin until specific age of Focal.}
+#'  \item{`mean_age_lost`}{mean age where Focal lost her relative.}
+#'  }}
 #' }
-#' @param fast logical. If `FALSE` (the default) the model runs with the original R
+#' @param fast logical. If `TRUE` (the default) the projections run in compiled C++ code and
+#'   the output tables are built directly. If `FALSE`, the model runs with the original R
 #'   implementation (dense matrix products in R, output tables assembled with dplyr, tidyr
-#'   and data.table). If `TRUE`, the same projections run in compiled C++ code and the output
-#'   tables are built directly, which is typically 5 to 200 times faster on large inputs
-#'   (long time series, two-sex, cause-of-death or multistate models). The returned object is
-#'   identical in both cases: same values, same columns, same row order, same classes. Use
-#'   `fast = TRUE` for production runs and `fast = FALSE` to read or step through the model
-#'   equations in R.
+#'   and data.table), which is typically 5 to 200 times slower on large inputs (long time
+#'   series, two-sex, cause-of-death or multistate models). The returned object is identical
+#'   in both cases: same values, same columns, same row order, same classes. Use
+#'   `fast = FALSE` to read or step through the model equations in R.
 #' @export
 #' @examples
 #' # Kin expected count by relative sex for a French female based on 2012 rates.
@@ -76,7 +74,7 @@ kin2sex <- function(pf = NULL, pm = NULL, ff = NULL, fm = NULL,
                  Hf = NULL, Hm = NULL,
                  output_cohort = NULL, output_period = NULL, output_kin=NULL, output_age_focal = NULL, output_year_last = FALSE,
                  summary_kin = TRUE,
-                 fast = FALSE)
+                 fast = TRUE)
   {
 
   # global vars
@@ -163,7 +161,7 @@ kin2sex <- function(pf = NULL, pm = NULL, ff = NULL, fm = NULL,
   }
 
   # reorder
-  kin_full <- kin_full %>% dplyr::select(year, cohort, age_focal, sex_kin, kin, age_kin, living, starts_with("dea"))
+  kin_full <- kin_full %>% dplyr::select(year, cohort, age_focal, sex_kin, kin, age_kin, living, dplyr::starts_with("dea"))
 
   # re-group if grouped type is asked
   if(!is.null(output_kin_asked) & length(output_kin_asked)!=length(output_kin)){

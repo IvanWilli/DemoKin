@@ -6,7 +6,7 @@
 \alias{DemoKin-package}
 \title{DemoKin: Estimate Population Kin Distribution}
 \description{
-Estimate population kin counts and its distribution by type, age and sex. The package implements one-sex and two-sex framework for studying living-death availability, with time varying rates or not, and multi-stage model. Every model can optionally run through a compiled (C++) implementation that returns identical results much faster (argument 'fast').
+Estimate population kin counts and its distribution by type, age and sex. The package implements one-sex and two-sex framework for studying living-death availability, with time varying rates or not, and multi-stage model. Every model runs by default through a compiled (C++) implementation that returns the same results as the original R code much faster (argument 'fast').
 }
 \seealso{
 Useful links:

@@ -2,10 +2,10 @@ Package: DemoKin
 Title: Estimate Population Kin Distribution  
 Description: Estimate population kin counts and its distribution by type, age and sex.
     The package implements one-sex and two-sex framework for studying living-death availability,
-    with time varying rates or not, and multi-stage model. Every model can
-    optionally run through a compiled (C++) implementation that returns identical
-    results much faster (argument 'fast').
-Version: 1.1.0
+    with time varying rates or not, and multi-stage model. Every model runs by
+    default through a compiled (C++) implementation that returns the same results as
+    the original R code much faster (argument 'fast').
+Version: 1.2.0
 Authors@R: c(
     person("Iván", "Williams", email = "act.ivanwilliams@gmail.com", role = c("aut", "cre")),
     person("Diego", "Alburez-Gutierrez", email = "alburezgutierrez@demogr.mpg.de", role = "aut"),
@@ -23,7 +23,8 @@ Suggests:
     rmarkdown,
     testthat (>= 3.0.0),
     ggplot2,
-    pkgdown
+    pkgdown,
+    pkgload
 VignetteBuilder: knitr
 Imports: 
     Rcpp,

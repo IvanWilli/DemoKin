@@ -3,17 +3,24 @@
 \docType{data}
 \name{U_mat_male_edu}
 \alias{U_mat_male_edu}
-\title{Singapore: Lists of matrices containing survival probabilities by age (rows) and education (columns) from 2020-2090. Males}
+\title{Singapore: survival probabilities by age and education, 2020-2090. Males}
 \format{
-The data is aggregated into 5-year age groups and 5-year time intervals
+A list of 15 matrices, one for each five-year period from 2020-2025 to 2090-2095. Each
+is a sparse matrix (\code{dgCMatrix}) with 21 five-year age groups (0-4 to 100+) as rows and
+6 education levels as columns (no education, incomplete primary, primary, lower secondary, upper secondary and post-secondary).
+Below age 15 the source has no detail by education and all levels have the same value.
 }
 \source{
-Wittgenstein Center
+Wittgenstein Centre Human Capital Data Explorer, version 3 (K.C. et al. 2024), scenario
+SSP2 with zero migration (SSP2-ZM), downloaded on 1 December 2026 with the R package
+\code{wcde}. The Wittgenstein Centre terms of use apply to these data. The script that builds
+the data set is \code{data-raw/prepare_inputs_singapore.R} in the package repository.
 }
 \usage{
 U_mat_male_edu
 }
 \description{
-Singapore: Lists of matrices containing survival probabilities by age (rows) and education (columns) from 2020-2090. Males
+Probability that men survive from one five-year age group to the next, by educational
+attainment, for Singapore.
 }
 \keyword{datasets}

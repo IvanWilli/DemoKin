@@ -1,9 +1,9 @@
-# The `fast` argument: default FALSE, validated, present on every modelling function.
+# The `fast` argument: default TRUE, validated, present on every modelling function.
 
-test_that("the default is the R implementation and equals fast = FALSE", {
+test_that("the default is the C++ implementation and equals fast = TRUE", {
   res_default <- suppressMessages(kin(p = swe_px[, "2015"], f = swe_asfr[, "2015"], output_kin = "m"))
-  res_slow <- suppressMessages(kin(p = swe_px[, "2015"], f = swe_asfr[, "2015"], output_kin = "m", fast = FALSE))
-  expect_identical(res_default, res_slow)
+  res_fast <- suppressMessages(kin(p = swe_px[, "2015"], f = swe_asfr[, "2015"], output_kin = "m", fast = TRUE))
+  expect_identical(res_default, res_fast)
 })
 
 test_that("fast must be a single TRUE or FALSE", {
@@ -14,7 +14,7 @@ test_that("fast must be a single TRUE or FALSE", {
   expect_error(kin_multi_stage(U = svk_Uxs, f = svk_fxs, D = svk_pxs, H = svk_Hxs, fast = 1), "`fast` must be TRUE or FALSE")
 })
 
-test_that("every modelling function has fast = FALSE as its last argument", {
+test_that("every modelling function has fast = TRUE as its last argument", {
   fns <- c("kin", "kin2sex", "kin_multi_stage", "kin_multi_stage_time_variant_2sex",
            "kin_time_invariant", "kin_time_variant", "kin_time_invariant_2sex", "kin_time_variant_2sex",
            "kin_time_invariant_2sex_cod", "kin_time_variant_2sex_cod",
@@ -22,6 +22,6 @@ test_that("every modelling function has fast = FALSE as its last argument", {
   for (fn in fns) {
     fm <- formals(get(fn, asNamespace("DemoKin")))
     expect_identical(names(fm)[length(fm)], "fast", info = fn)
-    expect_false(fm$fast, info = fn)
+    expect_true(fm$fast, info = fn)
   }
 })

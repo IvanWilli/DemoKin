@@ -16,19 +16,18 @@
 #' @param output_kin vector. A vector of particular kin one wishes to obtain results for, e.g., c("m","d","oa"). Default is all kin types.
 #' @param summary_kin logical. Results as a data frame of accumulated kin by age of Focal if TRUE, and kin by their age*stage distribution by age of Focal if FALSE.
 #' @param sex_Focal character. Female or Male as the user requests.
-#' @param initial_stage_Focal Numeric in Natural number set {1,2,...,}. The stage which Focal is born into (e.g., 1 for parity 0)
-#' @param output_years vector. The times at which we wish to count kin: start year = output_years[1], and end year = output_years[length.]
+#' @param initial_stage_Focal Numeric in Natural number set (1, 2, ...). The stage which Focal is born into (e.g., 1 for parity 0)
+#' @param output_years vector. The times at which we wish to count kin: start year = `output_years[1]`, and end year = `output_years[length(output_years)]`
 #'
 #' @return A data frame with focal age, kin age, kin stage, kin sex, year, cohort, and expected number of kin given these restrictions.
 
-#' @param fast logical. If `FALSE` (the default) the model runs with the original R
+#' @param fast logical. If `TRUE` (the default) the projections run in compiled C++ code and
+#'   the output tables are built directly. If `FALSE`, the model runs with the original R
 #'   implementation (dense matrix products in R, output tables assembled with dplyr, tidyr
-#'   and data.table). If `TRUE`, the same projections run in compiled C++ code and the output
-#'   tables are built directly, which is typically 5 to 200 times faster on large inputs
-#'   (long time series, two-sex, cause-of-death or multistate models). The returned object is
-#'   identical in both cases: same values, same columns, same row order, same classes. Use
-#'   `fast = TRUE` for production runs and `fast = FALSE` to read or step through the model
-#'   equations in R.
+#'   and data.table), which is typically 5 to 200 times slower on large inputs (long time
+#'   series, two-sex, cause-of-death or multistate models). The returned object is identical
+#'   in both cases: same values, same columns, same row order, same classes. Use
+#'   `fast = FALSE` to read or step through the model equations in R.
 #' @export
 #'
 kin_multi_stage_time_variant_2sex <- function(U_list_females = NULL,
@@ -44,7 +43,7 @@ kin_multi_stage_time_variant_2sex <- function(U_list_females = NULL,
                                               sex_Focal = "Female", # Female Focal is default
                                               initial_stage_Focal = NULL,
                                               output_years,
-                                              fast = FALSE){
+                                              fast = TRUE){
   if(!is.logical(fast) || length(fast) != 1 || is.na(fast)) stop("`fast` must be TRUE or FALSE.")
   # fast = TRUE: same model and output, C++ projection (R/fast_kin_multi_stage_time_variant_2sex.R)
   if (isTRUE(fast)) {
@@ -73,7 +72,7 @@ kin_multi_stage_time_variant_2sex <- function(U_list_females = NULL,
 
   # birth_female needs to be dynamic. Complete in case length is lower than data
   if(length(birth_female) < no_years){
-    last_birth_female <- tail(birth_female, n=1)
+    last_birth_female <- utils::tail(birth_female, n=1)
     n_birth_female <- length(birth_female)
     birth_female <- c(birth_female, rep(last_birth_female, no_years - n_birth_female))
     message("Length of birth_female lower than years of risk. Completed with last value...")
@@ -323,7 +322,7 @@ kin_multi_stage_time_variant_2sex <- function(U_list_females = NULL,
 #' @param ns scalar. number of stages.
 #' @param Parity logical. If true then we omit mothers of parity 0, and re-scale the mother's age*stage of parenting
 #' @param sex_Focal logical. Female or Male
-#' @param Initial_stage_Focal numeric. Any natural number {1,2,3,4,...}
+#' @param Initial_stage_Focal numeric. Any natural number (1, 2, 3, 4, ...)
 #'
 #' @return a list of matrices. Each list entry represents a particular kin. Each kin is chacacterised by a matrix of dimension:
 #' nrow = 2* na * ns (2-sex age-stage structured) and ncol = na (Focal's age)
@@ -520,13 +519,14 @@ all_kin_dy <- function(Uf,
 #' @param ns scalar. number of stages.
 #' @param Parity logical. If true then we omit mothers of parity 0, and re-scale the mother's age*stage of parenting
 #' @param sex_Focal logical. Female or Male
-#' @param Initial_stage_Focal numeric. Any natural number {1,2,3,4,...}
+#' @param Initial_stage_Focal numeric. Any natural number (1, 2, 3, 4, ...)
 #' @param previous_kin_Focal matrix. last years kinship output.
 #' @param prev_kin_children matrix. last years kinship output.
 #' @param prev_kin_grandchildren matrix. last years kinship output.
 #' @param prev_kin_greatgrandchildren matrix. last years kinship output.
 #' @param prev_kin_parents matrix. last years kinship output.
 #' @param prev_kin_grand_parents matrix. last years kinship output.
+#' @param prev_kin_great_grand_parents matrix. last years kinship output.
 #' @param prev_kin_older_sibs matrix. last years kinship output.
 #' @param prev_kin_younger_sibs matrix. last years kinship output.
 #' @param prev_kin_older_niece_nephew matrix. last years kinship output.
@@ -731,7 +731,7 @@ all_kin_dy_TV <- function(Uf,
 #' Title Accumulated kin by each age of Focal, for each time period, and cohort of birth
 #'
 #' @param kin_matrix_lists list of lists of kin matrices: list( list(X_focal), list(X_parents), ... ). Outer list is length 14  = number of kin. Inner lists have lenght = timescale
-#'                 so list(X_focal) = list(X_focal[year1],X_focal[year2],...,X_focal[yearlast])
+#'                 so `list(X_focal) = list(X_focal[year1], X_focal[year2], ..., X_focal[yearlast])`
 #' @param kin_names list of characters. Corresponding to above lists: list("F","m",....)
 #' @param years vector. The timescale on which we implement the kinship model.
 #' @param start_year . First year of varying vital rates (e.g., if years = 1990:2000 then start_year = 1990)
@@ -797,7 +797,7 @@ create_cumsum_df <- function(kin_matrix_lists,
 #' Title joint age*stage distributions of kin by each age of Focal, for each time period, and cohort of birth
 #'
 #' @param kin_matrix_lists list of lists of kin matrices: list( list(X_focal), list(X_parents), ... ). Outer list is length 14  = number of kin. Inner lists have lenght = timescale
-#'                 so list(X_focal) = list(X_focal[year1],X_focal[year2],...,X_focal[yearlast])
+#'                 so `list(X_focal) = list(X_focal[year1], X_focal[year2], ..., X_focal[yearlast])`
 #' @param kin_names list of characters. Corresponding to above lists: list("F","m",....)
 #' @param years vector. The timescale on which we implement the kinship model.
 #' @param start_year . First year of varying vital rates (e.g., if years = 1990:2000 then start_year = 1990)
@@ -891,11 +891,11 @@ get_G <- function(U, na, ns){
 #' @param na scalar. Number of age-classes
 #' @param ns scalar. Number of stages
 #'
-#' @return list (of vectors). list[[1]] = full age*stage*sex distribution
-#'                            list[[2]] = female age*stage distribution normalised
-#'                            list[[3]] = male age*stage distribution normalised
-#'                            list[[4]] = female marginal age distribution normalised
-#'                            list[[5]] = male marginal age distribution normalised
+#' @return list (of vectors). `list[[1]]` = full age*stage*sex distribution
+#'                            `list[[2]]` = female age*stage distribution normalised
+#'                            `list[[3]]` = male age*stage distribution normalised
+#'                            `list[[4]]` = female marginal age distribution normalised
+#'                            `list[[5]]` = male marginal age distribution normalised
 #'
 pi_mix <- function(Uf, Um, Ff, Fm, alpha, na, ns){
   n <- length(Uf[1,])
@@ -924,11 +924,11 @@ pi_mix <- function(Uf, Um, Ff, Fm, alpha, na, ns){
 #' @param ns scalar. Number of stages
 #' @param previous_age_stage_dist vector. Last years population structure (age*stage*sex full distribution)
 #'
-#' @return list (of vectors). list[[1]] = full age*stage*sex distribution
-#'                            list[[2]] = female age*stage distribution normalised
-#'                            list[[3]] = male age*stage distribution normalised
-#'                            list[[4]] = female marginal age distribution normalised
-#'                            list[[5]] = male marginal age distribution normalised
+#' @return list (of vectors). `list[[1]]` = full age*stage*sex distribution
+#'                            `list[[2]]` = female age*stage distribution normalised
+#'                            `list[[3]]` = male age*stage distribution normalised
+#'                            `list[[4]]` = female marginal age distribution normalised
+#'                            `list[[5]]` = male marginal age distribution normalised
 #'
 pi_mix_TV <- function(Ff, Fm, alpha, na, ns, previous_age_stage_dist){
   n <- length(Ff[1,])
@@ -953,11 +953,11 @@ pi_mix_TV <- function(Ff, Fm, alpha, na, ns, previous_age_stage_dist){
 #' @param na scalar. Number of age-classes
 #' @param ns scalar. Number of stages
 #'
-#' @return list (of vectors). list[[1]] = full age*stage*sex distribution
-#'                            list[[2]] = female age*stage distribution normalised
-#'                            list[[3]] = male age*stage distribution normalised
-#'                            list[[4]] = female marginal age distribution normalised
-#'                            list[[5]] = male marginal age distribution normalised
+#' @return list (of vectors). `list[[1]]` = full age*stage*sex distribution
+#'                            `list[[2]]` = female age*stage distribution normalised
+#'                            `list[[3]]` = male age*stage distribution normalised
+#'                            `list[[4]]` = female marginal age distribution normalised
+#'                            `list[[5]]` = male marginal age distribution normalised
 #'
 pi_mix_parity <- function(Uf, Um, Ff, Fm, alpha, na, ns){
   n <- length(Uf[1,])
@@ -988,8 +988,6 @@ pi_mix_parity <- function(Uf, Um, Ff, Fm, alpha, na, ns){
 
 #' Mixing distributions for the time-variant multi-state 2-sex model: Parity-specific case
 #'
-#' @param Uf matrix. Block-structured matrix which transfers females over stage and advances their age
-#' @param Um matrix. Block-structured matrix which transfers males over stage and advances their age
 #' @param Ff matrix. Block-structured matrix which counts reproduction by females and assigns newborns an age and stage
 #' @param Fm matrix. Block-structured matrix which counts reproduction by males and assigns newborns an age and stage
 #' @param alpha scalar. Birth ratio male:female
@@ -997,11 +995,11 @@ pi_mix_parity <- function(Uf, Um, Ff, Fm, alpha, na, ns){
 #' @param ns scalar. Number of stages
 #' @param previous_age_stage_dist vector. Last years population structure (age*stage*sex full distribution)
 #'
-#' @return list (of vectors). list[[1]] = full age*stage*sex distribution
-#'                            list[[2]] = female age*stage distribution normalised
-#'                            list[[3]] = male age*stage distribution normalised
-#'                            list[[4]] = female marginal age distribution normalised
-#'                            list[[5]] = male marginal age distribution normalised
+#' @return list (of vectors). `list[[1]]` = full age*stage*sex distribution
+#'                            `list[[2]]` = female age*stage distribution normalised
+#'                            `list[[3]]` = male age*stage distribution normalised
+#'                            `list[[4]]` = female marginal age distribution normalised
+#'                            `list[[5]]` = male marginal age distribution normalised
 #'
 pi_mix_TV_parity <- function(Ff, Fm, alpha, na, ns, previous_age_stage_dist){
   n <- length(Ff[1,])

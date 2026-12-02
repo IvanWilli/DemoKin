@@ -3,7 +3,7 @@
 \docType{data}
 \name{svk_Uxs}
 \alias{svk_Uxs}
-\title{Probability of transition among parity stage for Slovakia in 1990, for each age, conditional on survival (Caswell, 2021).}
+\title{Probability of transition among parity stage for Slovakia in 1980, for each age, conditional on survival (Caswell, 2021).}
 \format{
 A list of column-stochastic matrix with probabilities of transition among parity stage, for each age, conditional on survival.
 }
@@ -14,6 +14,6 @@ Caswell (2021)
 svk_Uxs
 }
 \description{
-Probability of transition among parity stage for Slovakia in 1990, for each age, conditional on survival (Caswell, 2021).
+Probability of transition among parity stage for Slovakia in 1980, for each age, conditional on survival (Caswell, 2021).
 }
 \keyword{datasets}
