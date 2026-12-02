@@ -31,7 +31,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">DemoKin</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.1.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.2.0</span>
       </span>
     </div>
 
@@ -313,8 +313,9 @@ be assign to <em>age 0</em>.</p>
 <p>Now let’s implement the two-sex time-varying multi-state model with
 parity as the stage variable:</p>
 <blockquote>
-<p>Note: This model run takes approximately 30 minutes to complete, so
-we let to the reader its run.</p>
+<p>Note: This model run takes a few seconds with the default
+<code>fast = TRUE</code>, and approximately 30 minutes with
+<code>fast = FALSE</code> (the original R code).</p>
 </blockquote>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Define time period and parameters</span></span>
@@ -360,6 +361,15 @@ labels:</p>
 <p>Let’s examine the structure of the output:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">kin_out_1965_2005</span><span class="op">$</span><span class="va">kin_summary</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 6 × 7</span></span></span>
+<span><span class="co">##   age_focal stage_kin living sex_kin  year kin   cohort</span></span>
+<span><span class="co">##       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">1</span>         0 0              0 f        <span style="text-decoration: underline;">1</span>965 d       <span style="text-decoration: underline;">1</span>965</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">2</span>         0 0              0 m        <span style="text-decoration: underline;">1</span>965 d       <span style="text-decoration: underline;">1</span>965</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">3</span>         0 1              0 f        <span style="text-decoration: underline;">1</span>965 d       <span style="text-decoration: underline;">1</span>965</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">4</span>         0 1              0 m        <span style="text-decoration: underline;">1</span>965 d       <span style="text-decoration: underline;">1</span>965</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">5</span>         0 2              0 f        <span style="text-decoration: underline;">1</span>965 d       <span style="text-decoration: underline;">1</span>965</span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">6</span>         0 2              0 m        <span style="text-decoration: underline;">1</span>965 d       <span style="text-decoration: underline;">1</span>965</span></span></code></pre>
 <p>The output includes:</p>
 <ul>
 <li>
@@ -391,7 +401,7 @@ Implicit in the below plot is that we really plot Focal’s born into
 different <code>cohort</code> – i.e., in the 2005 panel we show a 50
 year old Focal was born in 1955, while a 40 year old Focal was born in
 1965.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">kin_out_1965_2005</span><span class="op">$</span><span class="va">kin_summary</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">kin</span> <span class="op">==</span> <span class="st">"oa"</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">age_focal</span>, y <span class="op">=</span> <span class="va">living</span>, color <span class="op">=</span> <span class="va">stage_kin</span>, fill <span class="op">=</span> <span class="va">stage_kin</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -408,9 +418,10 @@ year old Focal was born in 1955, while a 40 year old Focal was born in
 <span>    fill <span class="op">=</span> <span class="st">"Parity"</span>,</span>
 <span>    color <span class="op">=</span> <span class="st">"Parity"</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
+<p><img src="2_2_TwoSex_TimeVarying_AgeStage_files/figure-html/parity_aunts_uncles-1.png" class="r-plt" alt="" width="2400" style="display: block; margin: auto;"></p>
 <p>We could also consider any other kin in Focal’s network, for
 instance, offspring using <code>kin</code> == “d”:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">kin_out_1965_2005</span><span class="op">$</span><span class="va">kin_summary</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">kin</span> <span class="op">==</span> <span class="st">"d"</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">age_focal</span>, y <span class="op">=</span> <span class="va">living</span>, color <span class="op">=</span> <span class="va">stage_kin</span>, fill <span class="op">=</span> <span class="va">stage_kin</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -427,6 +438,7 @@ instance, offspring using <code>kin</code> == “d”:</p>
 <span>    fill <span class="op">=</span> <span class="st">"Parity"</span>,</span>
 <span>    color <span class="op">=</span> <span class="st">"Parity"</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
+<p><img src="2_2_TwoSex_TimeVarying_AgeStage_files/figure-html/parity_offspring-1.png" class="r-plt" alt="" width="2400" style="display: block; margin: auto;"></p>
 </div>
 <div class="section level4">
 <h4 id="parity-cohort-analysis">Cohort Analysis of Kin by Parity<a class="anchor" aria-label="anchor" href="#parity-cohort-analysis"></a>
@@ -437,7 +449,7 @@ is very little scope to view kinship as cohort-specific.</p>
 Below, following from the above example, we once again consider
 offspring and only show Focals born of <code>cohort</code> 1910, 1925,
 or 1965:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">kin_out_1965_2005</span><span class="op">$</span><span class="va">kin_summary</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">kin</span> <span class="op">==</span> <span class="st">"d"</span>, <span class="va">cohort</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1910</span>, <span class="fl">1925</span>, <span class="fl">1965</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">age_focal</span>, y <span class="op">=</span> <span class="va">living</span>, color <span class="op">=</span> <span class="va">stage_kin</span>, fill <span class="op">=</span> <span class="va">stage_kin</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -453,6 +465,7 @@ or 1965:</p>
 <span>    fill <span class="op">=</span> <span class="st">"Parity"</span>,</span>
 <span>    color <span class="op">=</span> <span class="st">"Parity"</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
+<p><img src="2_2_TwoSex_TimeVarying_AgeStage_files/figure-html/parity_cohort-1.png" class="r-plt" alt="" width="2400" style="display: block; margin: auto;"></p>
 <p><strong>Interpretation</strong>:</p>
 <ul>
 <li>The 1910 cohort (observed at ages 55-95): Most offspring have
@@ -472,7 +485,7 @@ age</li>
 <p>For more detailed analysis, we can examine the age and parity
 distribution of specific relatives. Let’s look at the younger siblings
 of a 50-year-old Focal across different years:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">kin_out_1965_2005</span><span class="op">$</span><span class="va">kin_full</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">kin</span> <span class="op">==</span> <span class="st">"ys"</span>,</span>
 <span>         <span class="va">age_focal</span> <span class="op">==</span> <span class="fl">50</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
@@ -490,13 +503,14 @@ of a 50-year-old Focal across different years:</p>
 <span>    fill <span class="op">=</span> <span class="st">"Parity"</span>,</span>
 <span>    color <span class="op">=</span> <span class="st">"Parity"</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
+<p><img src="2_2_TwoSex_TimeVarying_AgeStage_files/figure-html/parity_siblings_young-1.png" class="r-plt" alt="" width="2400" style="display: block; margin: auto;"></p>
 <p>Notice the discontinuity along the x-axis at age 50. This reflects
 the fact that younger siblings cannot be older than Focal (by
 definition). Similarly, when we examine older siblings, we’ll see they
 cannot be younger than Focal.</p>
 <p>With a simple manipulation of the output data frame, we can also plot
 the age and parity distribution of all siblings combined:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">kin_out_1965_2005</span><span class="op">$</span><span class="va">kin_full</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">(</span><span class="va">kin</span> <span class="op">==</span> <span class="st">"ys"</span> <span class="op">|</span> <span class="va">kin</span> <span class="op">==</span> <span class="st">"os"</span><span class="op">)</span>,</span>
 <span>         <span class="va">age_focal</span> <span class="op">==</span> <span class="fl">50</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
@@ -516,6 +530,7 @@ the age and parity distribution of all siblings combined:</p>
 <span>    fill <span class="op">=</span> <span class="st">"Parity"</span>,</span>
 <span>    color <span class="op">=</span> <span class="st">"Parity"</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
+<p><img src="2_2_TwoSex_TimeVarying_AgeStage_files/figure-html/parity_siblings_all-1.png" class="r-plt" alt="" width="2400" style="display: block; margin: auto;"></p>
 </div>
 </div>
 <div class="section level2">
@@ -526,16 +541,22 @@ the age and parity distribution of all siblings combined:</p>
 </h3>
 <p>In our second example, we’ll use educational attainment as our stage
 variable. The data is for Singapore ranging from 2020 to 2090, sourced
-from the Wittgenstein Center. The data is aggregated into 5-year age
-groups and 5-year time intervals.</p>
+from the Wittgenstein Centre Human Capital Data Explorer, version 3
+(scenario SSP2 with zero migration, SSP2-ZM). The data is aggregated
+into 5-year age groups and 5-year time intervals. The script that builds
+these data sets from the source is
+<code>data-raw/prepare_inputs_singapore.R</code> in the package
+repository.</p>
 <p>Some simplifying assumptions we make due to data availability:</p>
 <ol style="list-style-type: decimal">
 <li>Fertility rates vary with time and education but are identical for
 both sexes (androgynous approximation)</li>
-<li>Age-specific education transition probabilities vary over time but
-not by sex</li>
+<li>Age-specific education transition probabilities vary over time and
+by sex. They are derived from the projected educational attainment of
+each cohort, and there are no transitions from age 35 on</li>
 <li>Educational transitions for young children follow Singapore’s
 Compulsory Education Act</li>
+<li>Survival probabilities below age 15 do not vary by education</li>
 <li>Demographic rates before 2020 are assumed stable
 (time-invariant)</li>
 </ol>
@@ -558,7 +579,7 @@ states</li>
 to age-class 1 and “no education” category</li>
 </ul>
 <p>Before running the model, let’s examine some trends in the data:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Calculate and plot Total Fertility Rate by education level over time</span></span>
 <span><span class="va">tfr_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_along</a></span><span class="op">(</span><span class="va">F_mat_fem_edu</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">col_sums</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/Matrix/man/colSums-methods.html" class="external-link">colSums</a></span><span class="op">(</span><span class="va">F_mat_fem_edu</span><span class="op">[[</span><span class="va">i</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
@@ -593,7 +614,7 @@ to age-class 1 and “no education” category</li>
 </h3>
 <p>Now let’s implement the two-sex time-varying multi-state model with
 education as the stage variable:</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Define time period and parameters</span></span>
 <span><span class="va">time_range</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">2020</span>, <span class="fl">2090</span>, <span class="fl">5</span><span class="op">)</span></span>
 <span><span class="va">no_years</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">time_range</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span></span>
@@ -607,7 +628,7 @@ education as the stage variable:</p>
 <span>    F_list_females <span class="op">=</span> <span class="va">F_mat_fem_edu</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="op">(</span><span class="fl">1</span><span class="op">+</span><span class="va">no_years</span><span class="op">)</span><span class="op">]</span>,     <span class="co"># Female fertility matrices</span></span>
 <span>    F_list_males <span class="op">=</span> <span class="va">F_mat_male_edu</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="op">(</span><span class="fl">1</span><span class="op">+</span><span class="va">no_years</span><span class="op">)</span><span class="op">]</span>,      <span class="co"># Male fertility matrices</span></span>
 <span>    T_list_females <span class="op">=</span> <span class="va">T_mat_fem_edu</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="op">(</span><span class="fl">1</span><span class="op">+</span><span class="va">no_years</span><span class="op">)</span><span class="op">]</span>,     <span class="co"># Female transition matrices</span></span>
-<span>    T_list_males <span class="op">=</span> <span class="va">T_mat_fem_edu</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="op">(</span><span class="fl">1</span><span class="op">+</span><span class="va">no_years</span><span class="op">)</span><span class="op">]</span>,       <span class="co"># Male transition matrices</span></span>
+<span>    T_list_males <span class="op">=</span> <span class="va">T_mat_male_edu</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="op">(</span><span class="fl">1</span><span class="op">+</span><span class="va">no_years</span><span class="op">)</span><span class="op">]</span>,      <span class="co"># Male transition matrices</span></span>
 <span>    birth_female <span class="op">=</span> <span class="fl">1</span><span class="op">/</span><span class="op">(</span><span class="fl">1.06</span><span class="op">+</span><span class="fl">1</span><span class="op">)</span>,                          <span class="co"># Singapore sex ratio (48.5% female)</span></span>
 <span>    parity <span class="op">=</span> <span class="cn">FALSE</span>,                                      <span class="co"># Stages represent education</span></span>
 <span>    summary_kin <span class="op">=</span> <span class="cn">TRUE</span>,                                  <span class="co"># Produce summary statistics</span></span>
@@ -616,12 +637,15 @@ education as the stage variable:</p>
 <span>    output_years <span class="op">=</span> <span class="va">output_year</span>                           <span class="co"># All years</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
 <blockquote>
-<p>Note: This model run takes approximately 3 minutes to complete.</p>
+<p>Note: This model run takes about a second with the default
+<code>fast = TRUE</code>. With <code>fast = FALSE</code> (the original R
+code) it takes from half a minute to a few minutes, depending on the
+computer.</p>
 </blockquote>
 <p>Now we need to recode the stage variables to show meaningful
 educational labels and convert years/ages to real values (since we used
 5-year intervals):</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Recode year and age variables to show correct values</span></span>
 <span><span class="va">kin_out_2020_2090</span><span class="op">$</span><span class="va">kin_summary</span> <span class="op">&lt;-</span> </span>
 <span>  <span class="va">kin_out_2020_2090</span><span class="op">$</span><span class="va">kin_summary</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
@@ -662,7 +686,7 @@ educational labels and convert years/ages to real values (since we used
 </h4>
 <p>First, let’s visualize the total number of living kin by educational
 attainment for a woman born in 2020 in Singapore:</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">kin_out_2020_2090</span><span class="op">$</span><span class="va">kin_summary</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="co"># Exclude Focal from the analysis</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">kin</span> <span class="op">!=</span> <span class="st">"Focal"</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span> </span>
@@ -682,7 +706,7 @@ attainment for a woman born in 2020 in Singapore:</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="2_2_TwoSex_TimeVarying_AgeStage_files/figure-html/education_total_kin-1.png" class="r-plt" alt="" width="2400" style="display: block; margin: auto;"></p>
 <p>Now let’s look at specific types of relatives:</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">kin_out_2020_2090</span><span class="op">$</span><span class="va">kin_summary</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">kin</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"d"</span>, <span class="st">"gd"</span>, <span class="st">"m"</span>, <span class="st">"gm"</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">cohort</span> <span class="op">==</span> <span class="fl">2020</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
@@ -701,22 +725,30 @@ attainment for a woman born in 2020 in Singapore:</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_bw</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="2_2_TwoSex_TimeVarying_AgeStage_files/figure-html/education_specific_kin-1.png" class="r-plt" alt="" width="2400" style="display: block; margin: auto;"></p>
-<p><strong>Interpretation</strong> This visualization captures how
-educational expansion transforms family networks, showing the increasing
-educational diversity across generations in Singapore:</p>
+<p><strong>Interpretation</strong> These visualizations show the
+educational composition of the family network of a woman born in 2020 in
+Singapore:</p>
 <ul>
-<li>The total number of living relatives peaks around age 40-50</li>
-<li>Relatives with upper secondary education (blue) constitute the
-largest proportion of the kinship network</li>
-<li>The educational composition of relatives changes dynamically across
-the life course</li>
-<li>At younger ages, relatives have lower educational attainment. As
-Focal ages, the proportion of higher-educated relatives (green, yellow,
-and red categories) increases</li>
+<li>The total number of living relatives is about 9 at birth and stays
+between 10 and 11 from age 10 to age 50, after which it declines
+slowly</li>
+<li>Relatives with post-secondary education are the largest group at
+every age of Focal, between two thirds and four fifths of all living
+relatives</li>
+<li>
+<strong>Parents</strong> (m) and <strong>grandparents</strong> (gm):
+about 85% have post-secondary education and almost all of the rest have
+upper secondary education</li>
+<li>
+<strong>Children</strong> (d) and <strong>grandchildren</strong>
+(gd): they are born with no education and move up as they grow older, so
+the lower levels of education in the network are mostly young relatives
+who are still in school. By the time Focal is 70, about 90% of her
+children have post-secondary education</li>
 </ul>
 <p>Let’s examine the age and educational distribution of key relatives
 when the focal individual is 60 years old:</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">kin_out_2020_2090</span><span class="op">$</span><span class="va">kin_full</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span></span>
 <span>    <span class="va">kin</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"d"</span>, <span class="st">"gd"</span>, <span class="st">"m"</span>, <span class="st">"gm"</span><span class="op">)</span>,</span>
@@ -742,22 +774,21 @@ when the focal individual is 60 years old:</p>
 <span>    legend.position <span class="op">=</span> <span class="st">"bottom"</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
 <p><img src="2_2_TwoSex_TimeVarying_AgeStage_files/figure-html/education_age_distribution-1.png" class="r-plt" alt="" width="3000" style="display: block; margin: auto;"></p>
-<p><strong>Interpretation</strong>: This visualization reveals the
-evolving educational composition of different types of relatives across
-the life course for a woman born in 2020 in Singapore:</p>
+<p><strong>Interpretation</strong>: This visualization shows the age and
+education of the relatives of a woman born in 2020 in Singapore when she
+is 60 years old:</p>
 <ul>
 <li>
-<strong>Children</strong> (d): Educational attainment increases with
-Focal’s age, showing a shift towards higher education levels</li>
+<strong>Children</strong> (d): Aged 15 to 44, most of them between
+20 and 34, and mostly with post-secondary education</li>
 <li>
-<strong>Grandchildren</strong> (gd): Emerge later in life with a
-more diverse educational profile</li>
+<strong>Grandchildren</strong> (gd): Mostly under age 15, so they
+are still in the three lowest levels of education</li>
 <li>
-<strong>Grandparents</strong> (gm): Predominantly have upper
-secondary (blue) and lower secondary (teal) education</li>
+<strong>Grandparents</strong> (gm): Almost none are still alive</li>
 <li>
-<strong>Parents</strong> (m): Similar to grandparents, with a
-concentration of upper secondary education</li>
+<strong>Parents</strong> (m): Aged 75 and over, most of them between
+85 and 94, and mostly with post-secondary education</li>
 </ul>
 </div>
 <div class="section level4">
@@ -767,7 +798,7 @@ concentration of upper secondary education</li>
 relatives changes over time. First, let’s look at the educational
 attainment of descendants (children and grandchildren) of 60-year-old
 women across different calendar years:</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">kin_out_2020_2090</span><span class="op">$</span><span class="va">kin_summary</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span></span>
 <span>    <span class="va">kin</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"d"</span>, <span class="st">"gd"</span><span class="op">)</span>,</span>
@@ -791,17 +822,14 @@ women across different calendar years:</p>
 <p><strong>Interpretation</strong>:</p>
 <ul>
 <li>
-<strong>Children</strong> (d): Concentrated between ages 30-50, with
-upper secondary education (blue) being most prevalent</li>
+<strong>Children</strong> (d): The number of living children of a
+60-year-old woman rises from about 1.1 in 2020 to about 1.4 in 2090, as
+projected fertility rises. More than 80% of them have post-secondary
+education in every year</li>
 <li>
-<strong>Grandchildren</strong> (gd): Mostly young (under 20), with
-emerging educational diversity</li>
-<li>
-<strong>Grandparents</strong> (gm): No longer living at this
-point</li>
-<li>
-<strong>Parents</strong> (m): Clustered around ages 80-90, with
-upper secondary and lower secondary education dominating</li>
+<strong>Grandchildren</strong> (gd): Their number rises from about
+0.3 in 2020 to about 0.4 in 2090. Because they are young, almost all of
+them are in the three lowest levels of education</li>
 </ul>
 </div>
 </div>
@@ -824,10 +852,12 @@ across sexes</li>
 <ol style="list-style-type: decimal">
 <li>Fertility rates vary over time and by education but are identical
 for both sexes</li>
-<li>Age-specific education transition probabilities vary over time but
-not by sex</li>
+<li>Age-specific education transition probabilities vary over time and
+by sex. They are derived from the projected educational attainment of
+each cohort, and there are no transitions from age 35 on</li>
 <li>Educational transitions for young children follow Singapore’s
 Compulsory Education Act</li>
+<li>Survival probabilities below age 15 do not vary by education</li>
 <li>Demographic rates before 2020 are assumed stable
 (time-invariant)</li>
 </ol>

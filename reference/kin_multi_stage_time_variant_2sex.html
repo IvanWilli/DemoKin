@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">DemoKin</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.1.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.2.0</span>
       </span>
     </div>
 
@@ -104,7 +104,7 @@
 <span>  sex_Focal <span class="op">=</span> <span class="st">"Female"</span>,</span>
 <span>  initial_stage_Focal <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">output_years</span>,</span>
-<span>  fast <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  fast <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -159,22 +159,21 @@ a list of stochastic matrices which describe age-specific male probabilities of 
 
 
 <dt id="arg-initial-stage-focal">initial_stage_Focal<a class="anchor" aria-label="anchor" href="#arg-initial-stage-focal"></a></dt>
-<dd><p>Numeric in Natural number set 1,2,...,. The stage which Focal is born into (e.g., 1 for parity 0)</p></dd>
+<dd><p>Numeric in Natural number set (1, 2, ...). The stage which Focal is born into (e.g., 1 for parity 0)</p></dd>
 
 
 <dt id="arg-output-years">output_years<a class="anchor" aria-label="anchor" href="#arg-output-years"></a></dt>
-<dd><p>vector. The times at which we wish to count kin: start year = output_years1, and end year = output_yearslength.</p></dd>
+<dd><p>vector. The times at which we wish to count kin: start year = <code>output_years[1]</code>, and end year = <code>output_years[length(output_years)]</code></p></dd>
 
 
 <dt id="arg-fast">fast<a class="anchor" aria-label="anchor" href="#arg-fast"></a></dt>
-<dd><p>logical. If <code>FALSE</code> (the default) the model runs with the original R
+<dd><p>logical. If <code>TRUE</code> (the default) the projections run in compiled C++ code and
+the output tables are built directly. If <code>FALSE</code>, the model runs with the original R
 implementation (dense matrix products in R, output tables assembled with dplyr, tidyr
-and data.table). If <code>TRUE</code>, the same projections run in compiled C++ code and the output
-tables are built directly, which is typically 5 to 200 times faster on large inputs
-(long time series, two-sex, cause-of-death or multistate models). The returned object is
-identical in both cases: same values, same columns, same row order, same classes. Use
-<code>fast = TRUE</code> for production runs and <code>fast = FALSE</code> to read or step through the model
-equations in R.</p></dd>
+and data.table), which is typically 5 to 200 times slower on large inputs (long time
+series, two-sex, cause-of-death or multistate models). The returned object is identical
+in both cases: same values, same columns, same row order, same classes. Use
+<code>fast = FALSE</code> to read or step through the model equations in R.</p></dd>
 
 </dl></div>
     <div id="value">
