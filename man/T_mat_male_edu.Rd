@@ -3,17 +3,27 @@
 \docType{data}
 \name{T_mat_male_edu}
 \alias{T_mat_male_edu}
-\title{Singapore: Lists of transition matrices showing probabilities of moving between education states. Males}
+\title{Singapore: transition probabilities between education levels, 2020-2090. Males}
 \format{
-The data is aggregated into 5-year age groups and 5-year time intervals
+A list of 15 elements, one for each five-year period from 2020-2025 to 2090-2095. Each
+element is a list of 21 matrices, one for each five-year age group (0-4 to 100+), of
+6 x 6 education levels (no education, incomplete primary, primary, lower secondary, upper secondary and post-secondary),
+with the level of origin in columns and the level of destination in rows.
 }
 \source{
-Wittgenstein Center
+Wittgenstein Centre Human Capital Data Explorer, version 3 (K.C. et al. 2024), scenario
+SSP2 with zero migration (SSP2-ZM), downloaded on 1 December 2026 with the R package
+\code{wcde}. The Wittgenstein Centre terms of use apply to these data. The script that builds
+the data set is \code{data-raw/prepare_inputs_singapore.R} in the package repository.
 }
 \usage{
 T_mat_male_edu
 }
 \description{
-Singapore: Lists of transition matrices showing probabilities of moving between education states. Males
+Probability that men move from one education level to another over a five-year step, by
+age, for Singapore. The transitions are derived from the projected educational attainment
+of each cohort: at ages 10-14 to 30-34 they take the distribution of a cohort by education
+in one period to its distribution five years later, moving people only upwards; from age
+35 on there are no further transitions.
 }
 \keyword{datasets}

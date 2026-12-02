@@ -6,8 +6,8 @@
 #' refers to either mothers or fathers, and column `sex_kin` determine the sex of the relative.
 #' @details See Caswell (2022) for details on formulas.
 #'
-#'   **Fast implementation.** Setting `fast = TRUE` switches to a C++ implementation of the
-#'   same model: the projection recursions are replayed on the non-zero entries of the
+#'   **Fast implementation.** By default (`fast = TRUE`) the model runs through a C++
+#'   implementation: the projection recursions are replayed on the non-zero entries of the
 #'   projection matrices, accumulating in the same order as R's dense matrix product, so the
 #'   results round identically. The R code run with `fast = FALSE` is unchanged and remains
 #'   the reference description of the method; the C++ path is checked against it in the test
@@ -48,14 +48,13 @@
 #'  }
 #'  }
 #' }
-#' @param fast logical. If `FALSE` (the default) the model runs with the original R
+#' @param fast logical. If `TRUE` (the default) the projections run in compiled C++ code and
+#'   the output tables are built directly. If `FALSE`, the model runs with the original R
 #'   implementation (dense matrix products in R, output tables assembled with dplyr, tidyr
-#'   and data.table). If `TRUE`, the same projections run in compiled C++ code and the output
-#'   tables are built directly, which is typically 5 to 200 times faster on large inputs
-#'   (long time series, two-sex, cause-of-death or multistate models). The returned object is
-#'   identical in both cases: same values, same columns, same row order, same classes. Use
-#'   `fast = TRUE` for production runs and `fast = FALSE` to read or step through the model
-#'   equations in R.
+#'   and data.table), which is typically 5 to 200 times slower on large inputs (long time
+#'   series, two-sex, cause-of-death or multistate models). The returned object is identical
+#'   in both cases: same values, same columns, same row order, same classes. Use
+#'   `fast = FALSE` to read or step through the model equations in R.
 #' @export
 #' @examples
 #' # Kin expected count by relative sex for a French female based on 2012 rates.
@@ -76,7 +75,7 @@ kin2sex <- function(pf = NULL, pm = NULL, ff = NULL, fm = NULL,
                  Hf = NULL, Hm = NULL,
                  output_cohort = NULL, output_period = NULL, output_kin=NULL, output_age_focal = NULL, output_year_last = FALSE,
                  summary_kin = TRUE,
-                 fast = FALSE)
+                 fast = TRUE)
   {
 
   # global vars

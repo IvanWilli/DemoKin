@@ -13,7 +13,7 @@ timevarying_kin_2sex_cod(
   sex_focal,
   ages,
   pkin,
-  fast = FALSE
+  fast = TRUE
 )
 }
 \arguments{
@@ -33,14 +33,13 @@ timevarying_kin_2sex_cod(
 
 \item{pkin}{numeric. A list with kin count distribution in previous year.}
 
-\item{fast}{logical. If \code{FALSE} (the default) the model runs with the original R
+\item{fast}{logical. If \code{TRUE} (the default) the projections run in compiled C++ code and
+the output tables are built directly. If \code{FALSE}, the model runs with the original R
 implementation (dense matrix products in R, output tables assembled with dplyr, tidyr
-and data.table). If \code{TRUE}, the same projections run in compiled C++ code and the output
-tables are built directly, which is typically 5 to 200 times faster on large inputs
-(long time series, two-sex, cause-of-death or multistate models). The returned object is
-identical in both cases: same values, same columns, same row order, same classes. Use
-\code{fast = TRUE} for production runs and \code{fast = FALSE} to read or step through the model
-equations in R.}
+and data.table), which is typically 5 to 200 times slower on large inputs (long time
+series, two-sex, cause-of-death or multistate models). The returned object is identical
+in both cases: same values, same columns, same row order, same classes. Use
+\code{fast = FALSE} to read or step through the model equations in R.}
 }
 \value{
 A list of 14 types of kin matrices (kin age by Focal age, blocked for two sex) projected one time interval.

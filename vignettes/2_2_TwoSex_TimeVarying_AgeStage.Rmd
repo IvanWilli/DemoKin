@@ -181,7 +181,7 @@ Careful: Actual application assumes that always *newborn* will be assign to *age
 
 Now let's implement the two-sex time-varying multi-state model with parity as the stage variable:
 
-> Note: This model run takes approximately 30 minutes to complete, so we let to the reader its run. 
+> Note: This model run takes a few seconds with the default `fast = TRUE`, and approximately 30 minutes with `fast = FALSE` (the original R code). The code of this example is not run when the vignette is built, so we let to the reader its run.
 
 ```{r parity_model, message=FALSE, warning=FALSE, eval=FALSE}
 # Define time period and parameters
@@ -372,14 +372,15 @@ kin_out_1965_2005$kin_full %>%
 
 ## Data Preparation {#education-data-preparation}
 
-In our second example, we'll use educational attainment as our stage variable. The data is for Singapore ranging from 2020 to 2090, sourced from the Wittgenstein Center. The data is aggregated into 5-year age groups and 5-year time intervals.
+In our second example, we'll use educational attainment as our stage variable. The data is for Singapore ranging from 2020 to 2090, sourced from the Wittgenstein Centre Human Capital Data Explorer, version 3 (scenario SSP2 with zero migration, SSP2-ZM). The data is aggregated into 5-year age groups and 5-year time intervals. The script that builds these data sets from the source is `data-raw/prepare_inputs_singapore.R` in the package repository.
 
 Some simplifying assumptions we make due to data availability:
 
 1. Fertility rates vary with time and education but are identical for both sexes (androgynous approximation)
-2. Age-specific education transition probabilities vary over time but not by sex
+2. Age-specific education transition probabilities vary over time and by sex. They are derived from the projected educational attainment of each cohort, and there are no transitions from age 35 on
 3. Educational transitions for young children follow Singapore's Compulsory Education Act 
-4. Demographic rates before 2020 are assumed stable (time-invariant)
+4. Survival probabilities below age 15 do not vary by education
+5. Demographic rates before 2020 are assumed stable (time-invariant)
 
 Let's load the pre-processed Singapore data:
 
@@ -440,7 +441,7 @@ kin_out_2020_2090 <-
     F_list_females = F_mat_fem_edu[1:(1+no_years)],     # Female fertility matrices
     F_list_males = F_mat_male_edu[1:(1+no_years)],      # Male fertility matrices
     T_list_females = T_mat_fem_edu[1:(1+no_years)],     # Female transition matrices
-    T_list_males = T_mat_fem_edu[1:(1+no_years)],       # Male transition matrices
+    T_list_males = T_mat_male_edu[1:(1+no_years)],      # Male transition matrices
     birth_female = 1/(1.06+1),                          # Singapore sex ratio (48.5% female)
     parity = FALSE,                                      # Stages represent education
     summary_kin = TRUE,                                  # Produce summary statistics
@@ -450,7 +451,7 @@ kin_out_2020_2090 <-
   )
 ```
 
-> Note: This model run takes approximately 3 minutes to complete.
+> Note: This model run takes about a second with the default `fast = TRUE`. With `fast = FALSE` (the original R code) it takes from half a minute to a few minutes, depending on the computer.
 
 Now we need to recode the stage variables to show meaningful educational labels and convert years/ages to real values (since we used 5-year intervals):
 
@@ -536,12 +537,12 @@ kin_out_2020_2090$kin_summary %>%
   theme(legend.position = "bottom")
 ```
 
-**Interpretation** This visualization captures how educational expansion transforms family networks, showing the increasing educational diversity across generations in Singapore:
+**Interpretation** These visualizations show the educational composition of the family network of a woman born in 2020 in Singapore:
 
-- The total number of living relatives peaks around age 40-50
-- Relatives with upper secondary education (blue) constitute the largest proportion of the kinship network
-- The educational composition of relatives changes dynamically across the life course
-- At younger ages, relatives have lower educational attainment. As Focal ages, the proportion of higher-educated relatives (green, yellow, and red categories) increases
+- The total number of living relatives is about 9 at birth and stays between 10 and 11 from age 10 to age 50, after which it declines slowly
+- Relatives with post-secondary education are the largest group at every age of Focal, between two thirds and four fifths of all living relatives
+- **Parents** (m) and **grandparents** (gm): about 85% have post-secondary education and almost all of the rest have upper secondary education
+- **Children** (d) and **grandchildren** (gd): they are born with no education and move up as they grow older, so the lower levels of education in the network are mostly young relatives who are still in school. By the time Focal is 70, about 90% of her children have post-secondary education
 
 Let's examine the age and educational distribution of key relatives when the focal individual is 60 years old:
 
@@ -572,12 +573,12 @@ kin_out_2020_2090$kin_full %>%
   )
 ```
 
-**Interpretation**: This visualization reveals the evolving educational composition of different types of relatives across the life course for a woman born in 2020 in Singapore:
+**Interpretation**: This visualization shows the age and education of the relatives of a woman born in 2020 in Singapore when she is 60 years old:
 
-- **Children** (d): Educational attainment increases with Focal's age, showing a shift towards higher education levels
-- **Grandchildren** (gd): Emerge later in life with a more diverse educational profile
-- **Grandparents** (gm): Predominantly have upper secondary (blue) and lower secondary (teal) education
-- **Parents** (m): Similar to grandparents, with a concentration of upper secondary education
+- **Children** (d): Aged 15 to 44, most of them between 20 and 34, and mostly with post-secondary education
+- **Grandchildren** (gd): Mostly under age 15, so they are still in the three lowest levels of education
+- **Grandparents** (gm): Almost none are still alive
+- **Parents** (m): Aged 75 and over, most of them between 85 and 94, and mostly with post-secondary education
 
 ### Period Analysis of Kin by Education {#education-period-analysis}
 
@@ -607,10 +608,8 @@ kin_out_2020_2090$kin_summary %>%
 
 **Interpretation**:
 
-- **Children** (d): Concentrated between ages 30-50, with upper secondary education (blue) being most prevalent
-- **Grandchildren** (gd): Mostly young (under 20), with emerging educational diversity
-- **Grandparents** (gm): No longer living at this point
-- **Parents** (m): Clustered around ages 80-90, with upper secondary and lower secondary education dominating
+- **Children** (d): The number of living children of a 60-year-old woman rises from about 1.1 in 2020 to about 1.4 in 2090, as projected fertility rises. More than 80% of them have post-secondary education in every year
+- **Grandchildren** (gd): Their number rises from about 0.3 in 2020 to about 0.4 in 2090. Because they are young, almost all of them are in the three lowest levels of education
 
 # Limitations and Assumptions {#limitations}
 
@@ -625,9 +624,10 @@ For the UK parity model:
 For the Singapore education model:
 
 1. Fertility rates vary over time and by education but are identical for both sexes
-2. Age-specific education transition probabilities vary over time but not by sex
+2. Age-specific education transition probabilities vary over time and by sex. They are derived from the projected educational attainment of each cohort, and there are no transitions from age 35 on
 3. Educational transitions for young children follow Singapore's Compulsory Education Act
-4. Demographic rates before 2020 are assumed stable (time-invariant)
+4. Survival probabilities below age 15 do not vary by education
+5. Demographic rates before 2020 are assumed stable (time-invariant)
 
 These assumptions should be kept in mind when interpreting the results.
 

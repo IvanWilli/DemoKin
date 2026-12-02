@@ -3,7 +3,7 @@
 \docType{data}
 \name{svk_pxs}
 \alias{svk_pxs}
-\title{Female Slovakian survival probabilities by parity stage in 1990 (Caswell, 2021)}
+\title{Female Slovakian survival probabilities by parity stage in 1980 (Caswell, 2021)}
 \format{
 A matrix of px with stages as cols and ages as rows.
 }
@@ -14,6 +14,6 @@ Caswell (2021)
 svk_pxs
 }
 \description{
-Female Slovakian survival probabilities by parity stage in 1990 (Caswell, 2021)
+Female Slovakian survival probabilities by parity stage in 1980 (Caswell, 2021)
 }
 \keyword{datasets}

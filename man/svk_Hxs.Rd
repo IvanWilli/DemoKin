@@ -3,7 +3,7 @@
 \docType{data}
 \name{svk_Hxs}
 \alias{svk_Hxs}
-\title{Age where assign offspring of individuals in each partity stage (Caswell, 2021). All to zero age in this case.}
+\title{Age where assign offspring of individuals in each partity stage, Slovakia in 1980 (Caswell, 2021). All to zero age in this case.}
 \format{
 A matrix of ones in ages where assign offspring individuals, with stages as cols and ages as rows.
 }
@@ -14,6 +14,6 @@ Caswell (2021)
 svk_Hxs
 }
 \description{
-Age where assign offspring of individuals in each partity stage (Caswell, 2021). All to zero age in this case.
+Age where assign offspring of individuals in each partity stage, Slovakia in 1980 (Caswell, 2021). All to zero age in this case.
 }
 \keyword{datasets}

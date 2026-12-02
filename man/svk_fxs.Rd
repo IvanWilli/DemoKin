@@ -3,7 +3,7 @@
 \docType{data}
 \name{svk_fxs}
 \alias{svk_fxs}
-\title{Female Slovakian fertility rates by parity stage in 1990 (Caswell, 2021)}
+\title{Female Slovakian fertility rates by parity stage in 1980 (Caswell, 2021)}
 \format{
 A matrix of fx with stages as cols and ages as rows.
 }
@@ -14,6 +14,6 @@ Caswell (2021)
 svk_fxs
 }
 \description{
-Female Slovakian fertility rates by parity stage in 1990 (Caswell, 2021)
+Female Slovakian fertility rates by parity stage in 1980 (Caswell, 2021)
 }
 \keyword{datasets}

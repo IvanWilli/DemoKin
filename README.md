@@ -78,16 +78,16 @@ kin_results$kin_summary %>%
 
 ### Fast computation
 
-Every modelling function has an argument `fast` (default `FALSE`). With `fast = TRUE` the
-same model runs through a compiled C++ implementation and returns an identical object,
-typically 5 to 200 times faster on large inputs (long time series, two-sex, cause-of-death
-or multistate models). The default keeps the original R code, which remains the readable
-reference implementation of the method.
+Every modelling function has an argument `fast` (default `TRUE`): the model runs through a
+compiled C++ implementation. With `fast = FALSE` the same model runs through the original R
+code, which remains the readable reference implementation of the method. Both return an
+identical object; the C++ implementation is typically 5 to 200 times faster on large inputs
+(long time series, two-sex, cause-of-death or multistate models).
 
 ``` r
 system.time(swe_2015      <- kin(p = swe_px[,"2015"], f = swe_asfr[,"2015"]))
-system.time(swe_2015_fast <- kin(p = swe_px[,"2015"], f = swe_asfr[,"2015"], fast = TRUE))
-identical(swe_2015, swe_2015_fast)
+system.time(swe_2015_slow <- kin(p = swe_px[,"2015"], f = swe_asfr[,"2015"], fast = FALSE))
+identical(swe_2015, swe_2015_slow)
 #> [1] TRUE
 ```
 

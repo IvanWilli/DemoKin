@@ -31,3 +31,24 @@
   test suite and on a 46-scenario harness (`dev/equivalence/`).
 * The package now contains compiled code (`Rcpp` in Imports and LinkingTo), so installing
   from source needs a C++ compiler (Rtools on Windows, Xcode command line tools on macOS).
+
+# DemoKin 1.2.0
+
+* `fast = TRUE` is now the default in `kin()`, `kin2sex()`, `kin_multi_stage()`,
+  `kin_multi_stage_time_variant_2sex()`, the six `kin_time_*()` engines and the three
+  `timevarying_kin*()` one-step projectors: the models run through the C++ implementation
+  added in version 1.1.0. Results do not change, because both implementations return an
+  identical object. The original R code is unchanged and runs with `fast = FALSE`.
+* The Singapore data by age and education (`U_mat_fem_edu`, `U_mat_male_edu`,
+  `F_mat_fem_edu`, `F_mat_male_edu`, `T_mat_fem_edu`, `T_mat_male_edu`) were rebuilt from
+  the Wittgenstein Centre Human Capital Data Explorer, version 3, scenario SSP2 with zero
+  migration (SSP2-ZM). The previous transition matrices were wrongly built: a cohort of girls
+  projected through the 2020 matrices ended with about 3% post-secondary education, against
+  about 88% with the new data. The previous survival data came from version 2 of the same
+  source. Names, structure and dimensions are the same as before, so existing code runs
+  unchanged, but results that use these data change. The script that builds the data is in
+  `data-raw/`.
+* The Slovak data by age and parity (`svk_pxs`, `svk_fxs`, `svk_Hxs`, `svk_Uxs`,
+  `kin_svk1990_caswell2020`) are for 1980, not 1990 as the help pages said. Only the
+  documentation changes; the name `kin_svk1990_caswell2020` is kept (#59). Thanks to Daniel
+  Devolder for reporting it.

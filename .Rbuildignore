@@ -11,3 +11,4 @@
 ^dev$
 ^src/.*\.o$
 ^src/.*\.(dll|so)$
+^data-raw$

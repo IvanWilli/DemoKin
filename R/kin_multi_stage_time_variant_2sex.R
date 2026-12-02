@@ -21,14 +21,13 @@
 #'
 #' @return A data frame with focal age, kin age, kin stage, kin sex, year, cohort, and expected number of kin given these restrictions.
 
-#' @param fast logical. If `FALSE` (the default) the model runs with the original R
+#' @param fast logical. If `TRUE` (the default) the projections run in compiled C++ code and
+#'   the output tables are built directly. If `FALSE`, the model runs with the original R
 #'   implementation (dense matrix products in R, output tables assembled with dplyr, tidyr
-#'   and data.table). If `TRUE`, the same projections run in compiled C++ code and the output
-#'   tables are built directly, which is typically 5 to 200 times faster on large inputs
-#'   (long time series, two-sex, cause-of-death or multistate models). The returned object is
-#'   identical in both cases: same values, same columns, same row order, same classes. Use
-#'   `fast = TRUE` for production runs and `fast = FALSE` to read or step through the model
-#'   equations in R.
+#'   and data.table), which is typically 5 to 200 times slower on large inputs (long time
+#'   series, two-sex, cause-of-death or multistate models). The returned object is identical
+#'   in both cases: same values, same columns, same row order, same classes. Use
+#'   `fast = FALSE` to read or step through the model equations in R.
 #' @export
 #'
 kin_multi_stage_time_variant_2sex <- function(U_list_females = NULL,
@@ -44,7 +43,7 @@ kin_multi_stage_time_variant_2sex <- function(U_list_females = NULL,
                                               sex_Focal = "Female", # Female Focal is default
                                               initial_stage_Focal = NULL,
                                               output_years,
-                                              fast = FALSE){
+                                              fast = TRUE){
   if(!is.logical(fast) || length(fast) != 1 || is.na(fast)) stop("`fast` must be TRUE or FALSE.")
   # fast = TRUE: same model and output, C++ projection (R/fast_kin_multi_stage_time_variant_2sex.R)
   if (isTRUE(fast)) {

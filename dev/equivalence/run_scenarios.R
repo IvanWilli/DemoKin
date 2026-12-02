@@ -6,7 +6,7 @@
 # source tree is what gets timed, not whatever happens to be installed.
 # scenario_regex: "" (or omitted) runs every scenario.
 # fast: TRUE runs every scenario with `fast = TRUE` (the C++ path); FALSE or
-# omitted runs the default R code. scenarios.R itself never mentions `fast`:
+# omitted runs the original R code (`fast = FALSE`). scenarios.R itself never mentions `fast`:
 # the switch is made by shims defined below in the global environment, which
 # the scenario closures resolve before the package exports.
 
@@ -22,17 +22,16 @@ suppressPackageStartupMessages(pkgload::load_all(pkg_dir, export_all = FALSE, qu
 script_file <- sub("^--file=", "", grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)[1])
 source(file.path(dirname(script_file), "scenarios.R"))
 
-if (fast) {
-  # every exported function that has a `fast` argument is shadowed by a shim
-  # that forces fast = TRUE; rename_kin(), output_period_cohort_combination()
-  # and plot_diagram() have no such argument and are left alone
-  ns <- asNamespace("DemoKin")
-  fast_exports <- Filter(function(fn) "fast" %in% names(formals(get(fn, ns))), getNamespaceExports(ns))
-  for (fn in fast_exports) {
-    assign(fn, local({ f <- get(fn, ns); function(...) f(..., fast = TRUE) }), envir = globalenv())
-  }
-  message("fast = TRUE for: ", paste(sort(fast_exports), collapse = ", "))
+# every exported function that has a `fast` argument is shadowed by a shim
+# that forces the requested value of `fast`, whatever the default of the
+# package; rename_kin(), output_period_cohort_combination() and plot_diagram()
+# have no such argument and are left alone
+ns <- asNamespace("DemoKin")
+fast_exports <- Filter(function(fn) "fast" %in% names(formals(get(fn, ns))), getNamespaceExports(ns))
+for (fn in fast_exports) {
+  assign(fn, local({ f <- get(fn, ns); function(...) f(..., fast = fast) }), envir = globalenv())
 }
+message("fast = ", fast, " for: ", paste(sort(fast_exports), collapse = ", "))
 
 inp <- build_inputs()
 scen <- build_scenarios(inp)
