@@ -20,11 +20,11 @@ pi_mix_TV(Ff, Fm, alpha, na, ns, previous_age_stage_dist)
 \item{previous_age_stage_dist}{vector. Last years population structure (age\emph{stage}sex full distribution)}
 }
 \value{
-list (of vectors). list[\link{1}] = full age\emph{stage}sex distribution
-list[\link{2}] = female age\emph{stage distribution normalised
-list[\link{3}] = male age}stage distribution normalised
-list[\link{4}] = female marginal age distribution normalised
-list[\link{5}] = male marginal age distribution normalised
+list (of vectors). \code{list[[1]]} = full age\emph{stage}sex distribution
+\code{list[[2]]} = female age\emph{stage distribution normalised
+\code{list[[3]]} = male age}stage distribution normalised
+\code{list[[4]]} = female marginal age distribution normalised
+\code{list[[5]]} = male marginal age distribution normalised
 }
 \description{
 Mixing distributions for the time-variant multi-state 2-sex model: Non-parity case

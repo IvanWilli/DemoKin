@@ -46,9 +46,9 @@ a list of stochastic matrices which describe age-specific male probabilities of 
 
 \item{sex_Focal}{character. Female or Male as the user requests.}
 
-\item{initial_stage_Focal}{Numeric in Natural number set {1,2,...,}. The stage which Focal is born into (e.g., 1 for parity 0)}
+\item{initial_stage_Focal}{Numeric in Natural number set (1, 2, ...). The stage which Focal is born into (e.g., 1 for parity 0)}
 
-\item{output_years}{vector. The times at which we wish to count kin: start year = output_years\link{1}, and end year = output_years\link{length.}}
+\item{output_years}{vector. The times at which we wish to count kin: start year = \code{output_years[1]}, and end year = \code{output_years[length(output_years)]}}
 
 \item{fast}{logical. If \code{TRUE} (the default) the projections run in compiled C++ code and
 the output tables are built directly. If \code{FALSE}, the model runs with the original R

@@ -23,7 +23,8 @@ Suggests:
     rmarkdown,
     testthat (>= 3.0.0),
     ggplot2,
-    pkgdown
+    pkgdown,
+    pkgload
 VignetteBuilder: knitr
 Imports: 
     Rcpp,

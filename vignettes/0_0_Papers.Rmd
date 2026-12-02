@@ -10,6 +10,10 @@ output:
     highlight: pygments
     df_print: paged
     fig_caption: true
+vignette: >
+  %\VignetteIndexEntry{Papers using DemoKin}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
 ---
 
 ## Published Articles and Pre-prints using DemoKin

@@ -52,7 +52,7 @@ all_kin_dy_TV(
 
 \item{sex_Focal}{logical. Female or Male}
 
-\item{Initial_stage_Focal}{numeric. Any natural number {1,2,3,4,...}}
+\item{Initial_stage_Focal}{numeric. Any natural number (1, 2, 3, 4, ...)}
 
 \item{previous_kin_Focal}{matrix. last years kinship output.}
 
@@ -65,6 +65,8 @@ all_kin_dy_TV(
 \item{prev_kin_parents}{matrix. last years kinship output.}
 
 \item{prev_kin_grand_parents}{matrix. last years kinship output.}
+
+\item{prev_kin_great_grand_parents}{matrix. last years kinship output.}
 
 \item{prev_kin_older_sibs}{matrix. last years kinship output.}
 

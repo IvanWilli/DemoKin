@@ -36,7 +36,7 @@ all_kin_dy(
 
 \item{sex_Focal}{logical. Female or Male}
 
-\item{Initial_stage_Focal}{numeric. Any natural number {1,2,3,4,...}}
+\item{Initial_stage_Focal}{numeric. Any natural number (1, 2, 3, 4, ...)}
 }
 \value{
 a list of matrices. Each list entry represents a particular kin. Each kin is chacacterised by a matrix of dimension:

@@ -127,6 +127,16 @@
 #'   HFD and ONS
 "Female_parity_fert_list_UK"
 
+#' UK male fertility from 1965 to 2022
+#'
+#' The same rates as `Female_parity_fert_list_UK` (androgynous approximation).
+#' @docType data
+#' @format
+#'   list of age by stage matrices, entries give male fert. List starting 1965 ending 2022.
+#' @source
+#'   HFD and ONS
+"Male_parity_fert_list_UK"
+
 #' UK female parity transitions from 1965 to 2022
 #' @docType data
 #' @format

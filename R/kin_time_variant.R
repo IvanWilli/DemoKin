@@ -58,7 +58,7 @@ kin_time_variant <- function(p = NULL, f = NULL, pi = NULL, n = NULL,
 
   # birth_female needs to be dynamic. Complete in case length is lower than data
   if(length(birth_female) < n_years_data){
-    last_birth_female <- tail(birth_female, n=1)
+    last_birth_female <- utils::tail(birth_female, n=1)
     n_birth_female <- length(birth_female)
     birth_female <- c(birth_female, rep(last_birth_female, n_years_data - n_birth_female))
     message("Length of birth_female lower than years of risk. Completed with last value...")

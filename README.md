@@ -169,7 +169,7 @@ Research for designing the DemoKin logo. The logo includes elements that
 have been taken or adapted [from this
 file](https://commons.wikimedia.org/wiki/File:Escudo_de_la_Orden_de_San_Jer%C3%B3nimo.svg),
 originally by Ansunando, [CC BY-SA
-4.0](https://creativecommons.org/licenses/by-sa/4.0) via Wikimedia
+4.0](https://creativecommons.org/licenses/by-sa/4.0/) via Wikimedia
 Commons. Sha Jiang provided useful comments for improving the package.
 
 ## Get involved!

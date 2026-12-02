@@ -52,3 +52,10 @@
   `kin_svk1990_caswell2020`) are for 1980, not 1990 as the help pages said. Only the
   documentation changes; the name `kin_svk1990_caswell2020` is kept (#59). Thanks to Daniel
   Devolder for reporting it.
+* Fixed: the first call to `kin_multi_stage_time_variant_2sex()` in a new R session failed
+  with sparse-matrix inputs (such as the UK and Singapore data sets) unless the Matrix
+  package had been loaded. DemoKin now loads the Matrix namespace itself.
+* Documentation: help page for `Male_parity_fert_list_UK`, argument `output_year_last` of
+  `kin()` and `kin2sex()`, and broken links in the help pages of the multi-stage functions.
+  The parity example of the two-sex multi-stage vignette is now run when the vignette is
+  built.

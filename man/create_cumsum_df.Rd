@@ -16,7 +16,7 @@ create_cumsum_df(
 }
 \arguments{
 \item{kin_matrix_lists}{list of lists of kin matrices: list( list(X_focal), list(X_parents), ... ). Outer list is length 14  = number of kin. Inner lists have lenght = timescale
-so list(X_focal) = list(X_focal\link{year1},X_focal\link{year2},...,X_focal\link{yearlast})}
+so \code{list(X_focal) = list(X_focal[year1], X_focal[year2], ..., X_focal[yearlast])}}
 
 \item{kin_names}{list of characters. Corresponding to above lists: list("F","m",....)}
 

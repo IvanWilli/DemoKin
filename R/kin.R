@@ -22,24 +22,23 @@
 #' @param output_period integer. Vector of period years for returning results. Should be within input data years range.
 #' @param output_kin character. kin types to return: "m" for mother, "d" for daughter,... See `demokin_codes`.
 #' @param output_age_focal integer. Vector of ages to select (and make faster the run).
-#' @param output_year_last. Include or not last year of living kin. If rates are from years 0 to n, not including is no output in n+1. Deafult FALSE.
+#' @param output_year_last logical. Include or not last year of living kin. If rates are from years 0 to n, not including is no output in n+1. Default FALSE.
 #' @param birth_female numeric. Female portion at birth. This multiplies `f` argument. If `f` is already for female offspring, this needs to be set as 1. This can be a vector of length equal to the number of years in the input data, or a single value that will be repeated for all years.
 #' @param summary_kin logical. Whether or not include `kin_summary` table (see output details). Default `TRUE`.
 #' @return A list with:
-#' \itemize{
+#' \describe{
 #'  \item{kin_full}{ a data frame with year, cohort, Focal´s age, related ages and type of kin (for example `d` is daughter,
 #'  `oa` is older aunts, etc.), including living and dead kin at that age.}
 #'  \item{kin_summary}{ a data frame with Focal´s age, related ages and type of kin, with indicators obtained processing `kin_full`,
-#'  grouping by cohort or period (depending on the given arguments):}
-#'  {\itemize{
-#'  \item{`count_living`}{: count of living kin at actual age of Focal}
-#'  \item{`mean_age`}{: mean age of each type of living kin.}
-#'  \item{`sd_age`}{: standard deviation of age of each type of living kin.}
-#'  \item{`count_death`}{: count of dead kin at specific age of Focal.}
-#'  \item{`count_cum_death`}{: cumulated count of dead kin until specific age of Focal.}
-#'  \item{`mean_age_lost`}{: mean age where Focal lost her relative.}
-#'  }
-#'  }
+#'  grouping by cohort or period (depending on the given arguments):
+#'  \describe{
+#'  \item{`count_living`}{count of living kin at actual age of Focal}
+#'  \item{`mean_age`}{mean age of each type of living kin.}
+#'  \item{`sd_age`}{standard deviation of age of each type of living kin.}
+#'  \item{`count_death`}{count of dead kin at specific age of Focal.}
+#'  \item{`count_cum_death`}{cumulated count of dead kin until specific age of Focal.}
+#'  \item{`mean_age_lost`}{mean age where Focal lost her relative.}
+#'  }}
 #' }
 #' @param fast logical. If `TRUE` (the default) the projections run in compiled C++ code and
 #'   the output tables are built directly. If `FALSE`, the model runs with the original R
